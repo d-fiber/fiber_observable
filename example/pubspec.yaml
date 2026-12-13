@@ -1,0 +1,13 @@
+name: observable_example
+description: Each kind of observable once, with a derived and a combined value.
+publish_to: none
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  fiber_observable:
+    path: ../
+
+dev_dependencies:
+  test: ^1.26.0

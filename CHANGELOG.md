@@ -1,0 +1,12 @@
+## 1.0.0
+
+* Adds `Observable<T>`, a read-only value with `value` and `stream`, built with `Observable(value:, stream:)` for a value held elsewhere, or from any observable with `toObservable()`.
+* Adds `MutableObservable<T>`, the base of every observable, with `initial`, `reset()`, `toObservable()`, `close()` and `isClosed`.
+* Adds the typed values `ObservableBoolean`, `ObservableString`, `ObservableInt`, `ObservableDouble`, `ObservableNum`, `ObservableEnum<T>` and `ObservableObject<T>`, replaced whole with `value =` or `update`, told again with `refresh`, and with the methods of their type: `toggle`, `append`, `increment`, `next`, `mutate`, `select`...
+* Adds `ObservableBooleanOrNull`, `ObservableStringOrNull`, `ObservableIntOrNull`, `ObservableDoubleOrNull`, `ObservableNumOrNull`, `ObservableEnumOrNull<T>` and `ObservableObjectOrNull<T>`, `null` by default, with `isSet`, `isNull`, `valueOr` and `clear`. The methods of their counterpart do nothing while the value is `null`.
+* Adds `ObservableList<E>`, `ObservableMap<K, V>` and `ObservableSet<E>`, unmodifiable collections changed item by item, with `modify` to group several changes and `where`, `mapItems` and `watch` to follow a part.
+* Adds `ObservableDerived<T>`, the read-only value that `map`, `combineWith`, `Combined.of2` to `of9`, `Combined.ofList`, `select` and `watch` return, and `ObservableDerived.fromStream` to follow a stream.
+* Adds `ComputedObservable<T>`, a value read where it lives, such as a database, and read again once per burst of changes.
+* Adds `ObservableError` and its cases, thrown on a misuse: `ObservableClosedError`, `ObservableReentrantChangeError`, `ObservableInvalidBoundsError`, `ObservableNotANumberError`, `ObservableInvalidValuesError` and `ObservableUnlistedValueError`.
+* Skips a value equal to the value now, unless the observable is created with `isDistinct: false`, and keeps a number between its `min` and `max`.
+* Names every boolean with `is` in the affirmative: `isDistinct:` of the observables.
