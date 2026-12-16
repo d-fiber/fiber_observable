@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Requires `collection` 1.19.1 and `meta` 1.19.0 or later, their latest versions.
+
 ## 1.0.0
 
 * Adds `Observable<T>`, a read-only value with `value` and `stream`, built with `Observable(value:, stream:)` for a value held elsewhere, or from any observable with `toObservable()`.
