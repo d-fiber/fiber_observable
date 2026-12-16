@@ -1,11 +1,31 @@
-# fiber_observable
+<h1 align="center">fiber_observable</h1>
 
-[![pub package](https://img.shields.io/pub/v/fiber_observable.svg)](https://pub.dev/packages/fiber_observable)
-[![CI](https://github.com/d-fiber/fiber_observable/actions/workflows/ci.yml/badge.svg)](https://github.com/d-fiber/fiber_observable/actions/workflows/ci.yml)
+<p align="center">
+  <strong>A value you read now and follow after, changed through methods that say what you mean.</strong>
+</p>
 
-A value you read now and follow after, changed through methods that say what you mean.
+<p align="center">
+  <a href="https://pub.dev/packages/fiber_observable"><img src="https://img.shields.io/pub/v/fiber_observable.svg" alt="pub version"></a>
+  <a href="https://github.com/d-fiber/fiber_observable/actions/workflows/ci.yml"><img src="https://github.com/d-fiber/fiber_observable/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://pub.dev/packages/fiber_observable/score"><img src="https://img.shields.io/pub/points/fiber_observable" alt="pub points"></a>
+  <a href="https://github.com/d-fiber/fiber_observable/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-proprietary-lightgrey.svg" alt="License"></a>
+</p>
 
-An observable holds a `value` and the `stream` of its changes, and a change that leaves the value as it was reaches no listener. It is pure Dart and works in any package, with or without Flutter. Listeners hear about a change at the next microtask, and the items of a collection must be immutable for their changes to be seen.
+<p align="center">
+  <a href="https://pub.dev/documentation/fiber_observable/latest/">API reference</a> |
+  <a href="https://github.com/d-fiber/fiber_observable/blob/main/example/bin/main.dart">Example</a> |
+  <a href="https://github.com/d-fiber/fiber_observable/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+
+An observable holds a `value` and the `stream` of its changes. A screen reads the value to build its first frame and listens to the stream for the rest. It is pure Dart and works in any package, with or without Flutter.
+
+## Features
+
+- **Changes that read as intent.** `jobs.add(job)`, `isOnline.setTrue()`, `count.increment()`: each type has the methods of its kind, and nullable twins with `isSet`, `valueOr` and `clear`.
+- **Quiet when nothing changed.** A change that leaves the value as it was reaches no listener, and a number stays between its `min` and `max`.
+- **Collections item by item.** `ObservableList`, `ObservableMap` and `ObservableSet` are unmodifiable from the outside, group several changes with `modify`, and follow a part with `where` or `watch`.
+- **Derived values.** `map`, `select`, `combineWith` and `Combined.of2` to `of9` build read-only values that follow their sources, and `ComputedObservable` reads a value where it lives, once per burst of changes.
+- **Read-only by contract.** `toObservable()` hands out an `Observable<T>` that can be read and followed, never changed.
 
 ## Installation
 
@@ -13,20 +33,36 @@ An observable holds a `value` and the `stream` of its changes, and a change that
 dart pub add fiber_observable
 ```
 
-## Usage
+## Quick start
 
 ```dart
 import 'package:fiber_observable/fiber_observable.dart';
 
 final class CartService {
-  final ObservableList<CartLine> _lines = ObservableList();
+  final ObservableList<String> _items = ObservableList();
 
-  Observable<List<CartLine>> get lines => _lines.toObservable();
+  Observable<List<String>> get items => _items.toObservable();
 
-  void add(CartLine line) => _lines.add(line);
+  void add(String item) => _items.add(item);
+}
+
+Future<void> main() async {
+  final cart = CartService();
+  print(cart.items.value); // []
+  cart.items.stream.listen(print); // [], then [Coffee]
+  cart.add('Coffee');
+  await Future<void>.delayed(Duration.zero);
 }
 ```
 
-A screen reads `cart.lines.value` to build its first frame and listens to `cart.lines.stream` for the rest. See [`example/bin/main.dart`](https://github.com/d-fiber/fiber_observable/blob/main/example/bin/main.dart) for every kind of observable in one program.
+Listeners hear about a change at the next microtask, and the items of a collection must be immutable for their changes to be seen.
 
-The changes are in [CHANGELOG.md](https://github.com/d-fiber/fiber_observable/blob/main/CHANGELOG.md).
+## Documentation
+
+- [API reference](https://pub.dev/documentation/fiber_observable/latest/) for every observable, its methods and its errors.
+- [Example](https://github.com/d-fiber/fiber_observable/blob/main/example/bin/main.dart) for every kind of observable in one program.
+- [Changelog](https://github.com/d-fiber/fiber_observable/blob/main/CHANGELOG.md) for the changes of each version.
+
+## License
+
+Copyright (C) 2026 Fiber. All rights reserved. The terms are in [LICENSE](https://github.com/d-fiber/fiber_observable/blob/main/LICENSE).
