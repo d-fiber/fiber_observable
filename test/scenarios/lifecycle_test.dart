@@ -118,7 +118,7 @@ void main() {
   test('the value can still be read after close', () async {
     // Arrange
     final count = ObservableInt(value: 3);
-    final view = count.toObservable();
+    final view = count.observable();
 
     // Act
     await count.close();
@@ -307,7 +307,7 @@ void main() {
     final count = ObservableInt(value: 0);
 
     // Act
-    final view = count.toObservable();
+    final view = count.observable();
 
     // Assert
     expect(view, isNot(isA<MutableObservable<int>>()));

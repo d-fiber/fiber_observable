@@ -50,13 +50,13 @@ import 'package:rxdart/rxdart.dart';
 ///   (`prices['eur'] = 12`), and `ObservableSet` (`selection.toggle(id)`).
 ///
 /// A change that leaves the value as it was reaches no listener. Keep the
-/// observable private in its service, hand out [toObservable], and call
+/// observable private in its service, hand out [observable], and call
 /// [close] when the service is disposed:
 ///
 /// ```dart
 /// final _jobs = ObservableList<Job>();
 ///
-/// Observable<List<Job>> get jobs => _jobs.toObservable();
+/// Observable<List<Job>> get jobs => _jobs.observable();
 ///
 /// Future<void> dispose() => _jobs.close();
 /// ```
@@ -86,7 +86,9 @@ abstract base class MutableObservable<T> implements Observable<T> {
 
   /// A read-only view of this observable, to hand out of the class that
   /// owns it so that only that class changes it.
-  Observable<T> toObservable() => _ObservableView(this);
+  // Named for what it gives, so a getter reads `_jobs.observable()`.
+  // ignore: use_to_and_as_if_applicable
+  Observable<T> observable() => _ObservableView(this);
 
   /// Stops this observable once nothing changes it anymore: its [stream]
   /// ends, and any change after it throws an [ObservableClosedError].

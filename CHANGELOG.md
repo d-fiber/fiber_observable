@@ -1,3 +1,11 @@
+## 2.0.0
+
+* **Breaking:** renames `MutableObservable.toObservable()` to `observable()`. Migrate by replacing each `.toObservable()` with `.observable()`:
+
+  ```dart
+  Observable<List<Job>> get jobs => _jobs.observable();
+  ```
+
 ## 1.0.1
 
 * Requires `collection` 1.19.1 and `meta` 1.19.0 or later, their latest versions.

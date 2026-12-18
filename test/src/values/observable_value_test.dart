@@ -124,10 +124,10 @@ void main() {
     expect(copy.value, 2);
   });
 
-  test('toObservable follows the value without the means to change it', () async {
+  test('observable() follows the value without the means to change it', () async {
     // Arrange
     final isReachable = ObservableValue(value: false);
-    final isReachableObserved = isReachable.toObservable();
+    final isReachableObserved = isReachable.observable();
 
     // Act
     isReachable.value = true;

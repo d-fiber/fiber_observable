@@ -32,7 +32,7 @@
 /// Use it as the type a service exposes, so that a ViewModel or a Bloc can
 /// read [value] to build its first state and follow [stream], while only
 /// the service can change the value. Every observable of this package is
-/// one, and `toObservable()` hands out a read-only view:
+/// one, and `observable()` hands out a read-only view:
 ///
 /// ```dart
 /// final class NetworkServiceImpl extends ServiceImpl
@@ -40,7 +40,7 @@
 ///   final ObservableBoolean _isReachable = ObservableBoolean();
 ///
 ///   @override
-///   Observable<bool> get isReachable => _isReachable.toObservable();
+///   Observable<bool> get isReachable => _isReachable.observable();
 /// }
 /// ```
 abstract interface class Observable<T> {
