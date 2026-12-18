@@ -25,7 +25,7 @@ An observable holds a `value` and the `stream` of its changes. A screen reads th
 - **Quiet when nothing changed.** A change that leaves the value as it was reaches no listener, and a number stays between its `min` and `max`.
 - **Collections item by item.** `ObservableList`, `ObservableMap` and `ObservableSet` are unmodifiable from the outside, group several changes with `modify`, and follow a part with `where` or `watch`.
 - **Derived values.** `map`, `select`, `combineWith` and `Combined.of2` to `of9` build read-only values that follow their sources, and `ComputedObservable` reads a value where it lives, once per burst of changes.
-- **Read-only by contract.** `toObservable()` hands out an `Observable<T>` that can be read and followed, never changed.
+- **Read-only by contract.** `observable()` hands out an `Observable<T>` that can be read and followed, never changed.
 
 ## Installation
 
@@ -41,7 +41,7 @@ import 'package:fiber_observable/fiber_observable.dart';
 final class CartService {
   final ObservableList<String> _items = ObservableList();
 
-  Observable<List<String>> get items => _items.toObservable();
+  Observable<List<String>> get items => _items.observable();
 
   void add(String item) => _items.add(item);
 }
