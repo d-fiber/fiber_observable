@@ -42,4 +42,27 @@ void main() {
     expect(observable.value, 1);
     expect(observable.stream, same(stream));
   });
+
+  test('a constant observable gives its value, and a stream that ends with no value', () async {
+    // Arrange
+    const observable = Observable.constant(3);
+
+    // Act
+    final values = await observable.stream.toList();
+
+    // Assert
+    expect(observable.value, 3);
+    expect(values, isEmpty);
+  });
+
+  test('two constant observables of the same value are the same constant', () {
+    // Arrange
+    const first = Observable.constant('a');
+
+    // Act
+    const second = Observable.constant('a');
+
+    // Assert
+    expect(identical(first, second), isTrue);
+  });
 }

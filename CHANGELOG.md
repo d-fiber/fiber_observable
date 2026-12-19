@@ -1,3 +1,7 @@
+## 2.1.0
+
+* `Observable.constant(value)` is an observable of a value that never changes, whose stream ends at once with no value: for a fake service of a test, or a value the app does not let change yet.
+
 ## 2.0.0
 
 * **Breaking:** renames `MutableObservable.toObservable()` to `observable()`. Migrate by replacing each `.toObservable()` with `.observable()`:

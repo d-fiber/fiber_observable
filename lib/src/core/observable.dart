@@ -52,6 +52,19 @@ abstract interface class Observable<T> {
   /// ```
   const factory Observable({required T value, required Stream<T> stream}) = _FixedObservable<T>;
 
+  /// An observable of [value] that never changes: its stream ends at once,
+  /// with no value.
+  ///
+  /// Use it where an `Observable` is expected and the value is fixed, such
+  /// as a fake service of a test, or a setting the app does not let change
+  /// yet.
+  ///
+  /// ```dart
+  /// final counter = FakeCounterService(count: const Observable.constant(3));
+  /// counter.count.value; // 3
+  /// ```
+  const factory Observable.constant(T value) = _ConstantObservable<T>;
+
   /// The value now.
   T get value;
 
@@ -68,4 +81,15 @@ final class _FixedObservable<T> implements Observable<T> {
   final Stream<T> stream;
 
   const _FixedObservable({required this.value, required this.stream});
+}
+
+/// An observable whose value never changes.
+final class _ConstantObservable<T> implements Observable<T> {
+  @override
+  final T value;
+
+  const _ConstantObservable(this.value);
+
+  @override
+  Stream<T> get stream => Stream<T>.empty();
 }
