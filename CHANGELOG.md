@@ -1,3 +1,9 @@
+## 2.2.0
+
+* Adds `select` to every observable: the part a function picks of the value, read now and followed only while someone listens, so there is nothing to close. The part is compared by content, as `Parity` compares.
+* Adds `orEmpty` to an observable of `String?`, `orZero` to one of `int?` or `double?`, and `whereNotNull()`, the stream of the values that are not `null`.
+* Depends on `fiber_parity` 1.0.1.
+
 ## 2.1.0
 
 * `Observable.constant(value)` is an observable of a value that never changes, whose stream ends at once with no value: for a fake service of a test, or a value the app does not let change yet.
