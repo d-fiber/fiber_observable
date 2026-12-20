@@ -64,6 +64,10 @@ final class ObservableObjectOrNull<T extends Object> extends ObservableOrNull<T>
 
   /// The part of the object [select] picks, `null` while there is no
   /// object, updated only when that part changes. The part is read-only.
+  ///
+  /// It follows this object at once, until it is closed: close it when
+  /// it is no longer needed. The `select` of other observables follows
+  /// only while someone listens.
   ObservableDerived<R?> select<R>(R Function(T value) select) =>
       map<R?>((value) => value == null ? null : select(value));
 }

@@ -59,5 +59,9 @@ final class ObservableObject<T extends Object> extends ObservableValue<T> {
   /// The part of the object [select] picks, updated only when that part
   /// changes: a view that shows the name of a user rebuilds when the name
   /// changes, not when the email does. The part is read-only.
+  ///
+  /// It follows this object at once, until it is closed: close it when
+  /// it is no longer needed. The `select` of other observables follows
+  /// only while someone listens.
   ObservableDerived<R> select<R>(R Function(T value) select) => map<R>(select);
 }
