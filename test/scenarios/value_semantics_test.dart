@@ -229,7 +229,7 @@ void main() {
 
     // Act
     isOn
-      ..setFalse()
+      ..set(false)
       ..toggle()
       ..toggle();
     await Recorder.flush();

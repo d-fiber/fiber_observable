@@ -1,3 +1,18 @@
+## 3.0.0
+
+### Breaking changes
+
+* `ObservableBoolean` and `ObservableBooleanOrNull` set their value with one method, `set(bool isTrue)`, in place of `setTrue()` and `setFalse()`, so a flag follows a condition in one call: `isOnline.set(response.isOk)`. `isTrue`, `isFalse`, `toggle` and `clear` stay as they were.
+
+### Migration
+
+* Run `dart fix --apply`: it replaces each `setTrue()` with `set(true)` and each `setFalse()` with `set(false)`. By hand, the change reads:
+
+  ```dart
+  isOpen.set(true); // was isOpen.setTrue()
+  isOpen.set(false); // was isOpen.setFalse()
+  ```
+
 ## 2.2.0
 
 * Adds `select` to every observable: the part a function picks of the value, read now and followed only while someone listens, so there is nothing to close. The part is compared by content, as `Parity` compares.

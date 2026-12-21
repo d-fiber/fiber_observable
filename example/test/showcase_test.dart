@@ -85,7 +85,7 @@ void main() {
 
   test('a value that may be missing can be cleared back to null', () {
     showcase
-      ..isAccepted.setTrue()
+      ..isAccepted.set(true)
       ..pickedSize.value = Size.large
       ..lastSync.value = DateTime.utc(2026, 12, 8);
 

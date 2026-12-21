@@ -21,7 +21,7 @@ An observable holds a `value` and the `stream` of its changes. A screen reads th
 
 ## Features
 
-- **Changes that read as intent.** `jobs.add(job)`, `isOnline.setTrue()`, `count.increment()`: each type has the methods of its kind, and nullable twins with `isSet`, `valueOr` and `clear`.
+- **Changes that read as intent.** `jobs.add(job)`, `isOnline.set(true)`, `count.increment()`: each type has the methods of its kind, and nullable twins with `isSet`, `valueOr` and `clear`.
 - **Quiet when nothing changed.** A change that leaves the value as it was reaches no listener, and a number stays between its `min` and `max`.
 - **Collections item by item.** `ObservableList`, `ObservableMap` and `ObservableSet` are unmodifiable from the outside, group several changes with `modify`, and follow a part with `where` or `watch`.
 - **Derived values.** `select`, `orEmpty` and `orZero` follow a part of a value only while someone listens; `map`, `combineWith` and `Combined.of2` to `of9` build read-only values that follow their sources until closed, and `ComputedObservable` reads a value where it lives, once per burst of changes.

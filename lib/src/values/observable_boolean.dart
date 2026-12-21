@@ -29,12 +29,15 @@
 
 import 'package:fiber_observable/src/values/observable_value.dart';
 
-/// A `bool` turned on, turned off or flipped, such as whether a panel is
-/// expanded.
+/// A `bool` set, flipped or read, such as whether a panel is expanded.
+///
+/// [set] takes the new value, so a flag follows a condition in one call,
+/// such as `isOnline.set(response.isOk)`.
 ///
 /// ```dart
 /// final isExpanded = ObservableBoolean(false);
-/// isExpanded.toggle();
+/// isExpanded.set(true);
+/// isExpanded.toggle(); // false
 /// ```
 final class ObservableBoolean extends ObservableValue<bool> {
   /// An observable of [isTrue], `false` when none is given.
@@ -49,9 +52,6 @@ final class ObservableBoolean extends ObservableValue<bool> {
   /// Turns `true` into `false` and `false` into `true`.
   void toggle() => value = !value;
 
-  /// Sets the value to `true`.
-  void setTrue() => value = true;
-
-  /// Sets the value to `false`.
-  void setFalse() => value = false;
+  /// Sets the value to [isTrue], such as `isOpen.set(true)`.
+  void set(bool isTrue) => update((_) => isTrue);
 }

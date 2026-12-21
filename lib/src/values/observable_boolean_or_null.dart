@@ -33,13 +33,13 @@ import 'package:fiber_observable/src/values/observable_or_null.dart';
 /// user has not made yet.
 ///
 /// [toggle] acts on the value when there is one; while the value is
-/// `null`, it does nothing, as no side is there to flip. [setTrue] and
-/// [setFalse] always set the value.
+/// `null`, it does nothing, as no side is there to flip. [set] always sets
+/// the value, and `clear` brings it back to `null`.
 ///
 /// ```dart
 /// final acceptsNews = ObservableBooleanOrNull();
 /// acceptsNews.toggle(); // still null
-/// acceptsNews.setTrue();
+/// acceptsNews.set(true);
 /// acceptsNews.toggle(); // false
 /// ```
 final class ObservableBooleanOrNull extends ObservableOrNull<bool> {
@@ -56,9 +56,6 @@ final class ObservableBooleanOrNull extends ObservableOrNull<bool> {
   /// the value is `null`.
   void toggle() => changePresent((value) => !value);
 
-  /// Sets the value to `true`.
-  void setTrue() => value = true;
-
-  /// Sets the value to `false`.
-  void setFalse() => value = false;
+  /// Sets the value to [isTrue], such as `acceptsNews.set(true)`.
+  void set(bool isTrue) => update((_) => isTrue);
 }

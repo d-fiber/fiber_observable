@@ -46,7 +46,7 @@ Future<void> main() async {
     ..name.append('Ana')
     ..size.next()
     ..isAccepted.toggle()
-    ..isAccepted.setTrue()
+    ..isAccepted.set(true)
     ..rating.increment()
     ..rating.value = 9
     ..temperature.value = 21.5
