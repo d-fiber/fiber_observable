@@ -31,6 +31,8 @@ jobs:
       - run: dart pub get
       - run: dart format --page-width 120 --set-exit-if-changed .
       - run: dart analyze --fatal-infos .
+      - working-directory: test_fixes/reexport
+        run: dart pub get
       - run: dart fix --compare-to-golden test_fixes
       - working-directory: example
         run: |

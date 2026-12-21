@@ -1,3 +1,7 @@
+## 3.0.1
+
+* `dart fix --apply` also migrates `setTrue()` and `setFalse()` in a file that reaches the boolean observables through a package that exports this one: `fiber_app`, `fiber_services`, `fiber_web_app`, `fiber_web_services`, `fiber_scribe_services` or `fiber_scribe_backend`. The fix of 3.0.0 only ran in a file that imports `package:fiber_observable/fiber_observable.dart` itself.
+
 ## 3.0.0
 
 ### Breaking changes
