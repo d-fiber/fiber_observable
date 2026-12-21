@@ -33,7 +33,7 @@
 /// A service keeps its state in an observable: a value, a list, a map, a
 /// set. A screen reads `value` to build its first frame and listens to
 /// `stream` to rebuild after each change. Changes are written as they
-/// read, `jobs.add(job)` or `isOnline.setTrue()`, and a change that
+/// read, `jobs.add(job)` or `isOnline.set(true)`, and a change that
 /// leaves the state as it was reaches no listener:
 ///
 /// ```dart

@@ -1,0 +1,62 @@
+version: 1
+transforms:
+  - title: "Replace 'setTrue()' with 'set(true)'"
+    date: 2026-12-21
+    element:
+      uris: ['package:fiber_observable/fiber_observable.dart']
+      method: 'setTrue'
+      inClass: 'ObservableBoolean'
+    changes:
+      - kind: 'rename'
+        newName: 'set'
+      - kind: 'addParameter'
+        index: 0
+        name: 'isTrue'
+        style: required_positional
+        argumentValue:
+          expression: 'true'
+  - title: "Replace 'setFalse()' with 'set(false)'"
+    date: 2026-12-21
+    element:
+      uris: ['package:fiber_observable/fiber_observable.dart']
+      method: 'setFalse'
+      inClass: 'ObservableBoolean'
+    changes:
+      - kind: 'rename'
+        newName: 'set'
+      - kind: 'addParameter'
+        index: 0
+        name: 'isTrue'
+        style: required_positional
+        argumentValue:
+          expression: 'false'
+  - title: "Replace 'setTrue()' with 'set(true)'"
+    date: 2026-12-21
+    element:
+      uris: ['package:fiber_observable/fiber_observable.dart']
+      method: 'setTrue'
+      inClass: 'ObservableBooleanOrNull'
+    changes:
+      - kind: 'rename'
+        newName: 'set'
+      - kind: 'addParameter'
+        index: 0
+        name: 'isTrue'
+        style: required_positional
+        argumentValue:
+          expression: 'true'
+  - title: "Replace 'setFalse()' with 'set(false)'"
+    date: 2026-12-21
+    element:
+      uris: ['package:fiber_observable/fiber_observable.dart']
+      method: 'setFalse'
+      inClass: 'ObservableBooleanOrNull'
+    changes:
+      - kind: 'rename'
+        newName: 'set'
+      - kind: 'addParameter'
+        index: 0
+        name: 'isTrue'
+        style: required_positional
+        argumentValue:
+          expression: 'false'

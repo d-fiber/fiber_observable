@@ -30,6 +30,8 @@
 import 'package:fiber_observable/fiber_observable.dart';
 import 'package:test/test.dart';
 
+import '../../support/recorder.dart';
+
 void main() {
   test('a boolean turns on, off and over', () {
     // Arrange
@@ -38,10 +40,27 @@ void main() {
     // Act
     isOpen.toggle();
     final isOpenAfterToggle = isOpen.isTrue;
-    isOpen.setFalse();
+    isOpen.set(false);
 
     // Assert
     expect(isOpenAfterToggle, isTrue);
+    expect(isOpen.isFalse, isTrue);
+  });
+
+  test('set gives the value it is told and emits only a change', () async {
+    // Arrange
+    final isOpen = ObservableBoolean();
+    final recorder = Recorder(isOpen.stream);
+
+    // Act
+    isOpen
+      ..set(true)
+      ..set(true)
+      ..set(false);
+    await Recorder.flush();
+
+    // Assert
+    expect(recorder.values, [false, true, false]);
     expect(isOpen.isFalse, isTrue);
   });
 }

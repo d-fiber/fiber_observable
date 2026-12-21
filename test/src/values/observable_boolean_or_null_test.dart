@@ -62,16 +62,16 @@ void main() {
     expect(recorder.values, [null]);
   });
 
-  test('setTrue, toggle and clear act on the value', () async {
+  test('set, toggle and clear act on the value', () async {
     // Arrange
     final isNewsAccepted = ObservableBooleanOrNull();
     final recorder = Recorder(isNewsAccepted.stream);
 
     // Act
     isNewsAccepted
-      ..setTrue()
+      ..set(true)
       ..toggle()
-      ..setFalse()
+      ..set(false)
       ..clear();
     await Recorder.flush();
 

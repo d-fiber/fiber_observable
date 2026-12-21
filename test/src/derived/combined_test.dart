@@ -63,7 +63,7 @@ void main() {
 
     // Act
     await Recorder.flush();
-    isLoggedIn.setTrue();
+    isLoggedIn.set(true);
     await Recorder.flush();
     final isAllowedAfterLogin = isCheckoutAllowed.value;
     cart.clear();
@@ -125,7 +125,7 @@ void main() {
 
     // Act
     await Recorder.flush();
-    steps[1].setTrue();
+    steps[1].set(true);
     await Recorder.flush();
 
     // Assert
