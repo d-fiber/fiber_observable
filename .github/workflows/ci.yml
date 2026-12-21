@@ -33,6 +33,8 @@ jobs:
       - run: dart analyze --fatal-infos .
       - working-directory: test_fixes/reexport
         run: dart pub get
+      - working-directory: test_fixes/reexport_app
+        run: dart pub get
       - run: dart fix --compare-to-golden test_fixes
       - working-directory: example
         run: |
