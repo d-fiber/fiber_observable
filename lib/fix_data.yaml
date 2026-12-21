@@ -3,7 +3,14 @@ transforms:
   - title: "Replace 'setTrue()' with 'set(true)'"
     date: 2026-12-21
     element:
-      uris: ['package:fiber_observable/fiber_observable.dart']
+      uris:
+        - 'package:fiber_observable/fiber_observable.dart'
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_services/fiber_services.dart'
+        - 'package:fiber_web_app/fiber_web_app.dart'
+        - 'package:fiber_web_services/fiber_web_services.dart'
+        - 'package:fiber_scribe_services/fiber_scribe_services.dart'
+        - 'package:fiber_scribe_backend/fiber_scribe_backend.dart'
       method: 'setTrue'
       inClass: 'ObservableBoolean'
     changes:
@@ -18,7 +25,14 @@ transforms:
   - title: "Replace 'setFalse()' with 'set(false)'"
     date: 2026-12-21
     element:
-      uris: ['package:fiber_observable/fiber_observable.dart']
+      uris:
+        - 'package:fiber_observable/fiber_observable.dart'
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_services/fiber_services.dart'
+        - 'package:fiber_web_app/fiber_web_app.dart'
+        - 'package:fiber_web_services/fiber_web_services.dart'
+        - 'package:fiber_scribe_services/fiber_scribe_services.dart'
+        - 'package:fiber_scribe_backend/fiber_scribe_backend.dart'
       method: 'setFalse'
       inClass: 'ObservableBoolean'
     changes:
@@ -33,7 +47,14 @@ transforms:
   - title: "Replace 'setTrue()' with 'set(true)'"
     date: 2026-12-21
     element:
-      uris: ['package:fiber_observable/fiber_observable.dart']
+      uris:
+        - 'package:fiber_observable/fiber_observable.dart'
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_services/fiber_services.dart'
+        - 'package:fiber_web_app/fiber_web_app.dart'
+        - 'package:fiber_web_services/fiber_web_services.dart'
+        - 'package:fiber_scribe_services/fiber_scribe_services.dart'
+        - 'package:fiber_scribe_backend/fiber_scribe_backend.dart'
       method: 'setTrue'
       inClass: 'ObservableBooleanOrNull'
     changes:
@@ -48,7 +69,14 @@ transforms:
   - title: "Replace 'setFalse()' with 'set(false)'"
     date: 2026-12-21
     element:
-      uris: ['package:fiber_observable/fiber_observable.dart']
+      uris:
+        - 'package:fiber_observable/fiber_observable.dart'
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_services/fiber_services.dart'
+        - 'package:fiber_web_app/fiber_web_app.dart'
+        - 'package:fiber_web_services/fiber_web_services.dart'
+        - 'package:fiber_scribe_services/fiber_scribe_services.dart'
+        - 'package:fiber_scribe_backend/fiber_scribe_backend.dart'
       method: 'setFalse'
       inClass: 'ObservableBooleanOrNull'
     changes:
