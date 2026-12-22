@@ -1,3 +1,7 @@
+## 3.0.3
+
+* The `setTrue()` and `setFalse()` fix no longer looks through `package:fiber_app/fiber_app.dart`, which fiber_app 7 removed. It runs through `package:fiber_app/mobile.dart`, `desktop.dart` and `web.dart`.
+
 ## 3.0.2
 
 * `dart fix --apply` also migrates `setTrue()` and `setFalse()` in an app on fiber_app 7, which reaches the boolean observables through `package:fiber_app/mobile.dart`, `desktop.dart` or `web.dart`. Apps still on `package:fiber_app/fiber_app.dart` keep the fix.
