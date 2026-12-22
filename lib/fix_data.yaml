@@ -5,7 +5,6 @@ transforms:
     element:
       uris:
         - 'package:fiber_observable/fiber_observable.dart'
-        - 'package:fiber_app/fiber_app.dart'
         - 'package:fiber_app/mobile.dart'
         - 'package:fiber_app/desktop.dart'
         - 'package:fiber_app/web.dart'
@@ -30,7 +29,6 @@ transforms:
     element:
       uris:
         - 'package:fiber_observable/fiber_observable.dart'
-        - 'package:fiber_app/fiber_app.dart'
         - 'package:fiber_app/mobile.dart'
         - 'package:fiber_app/desktop.dart'
         - 'package:fiber_app/web.dart'
@@ -55,7 +53,6 @@ transforms:
     element:
       uris:
         - 'package:fiber_observable/fiber_observable.dart'
-        - 'package:fiber_app/fiber_app.dart'
         - 'package:fiber_app/mobile.dart'
         - 'package:fiber_app/desktop.dart'
         - 'package:fiber_app/web.dart'
@@ -80,7 +77,6 @@ transforms:
     element:
       uris:
         - 'package:fiber_observable/fiber_observable.dart'
-        - 'package:fiber_app/fiber_app.dart'
         - 'package:fiber_app/mobile.dart'
         - 'package:fiber_app/desktop.dart'
         - 'package:fiber_app/web.dart'
