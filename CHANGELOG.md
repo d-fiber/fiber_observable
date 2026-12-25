@@ -1,14 +1,33 @@
-## Unreleased
+## 4.0.0
 
 ### Breaking changes
 
+* `ObservableMap.key(key)` replaces `ObservableMap.watch(key)`: it gives the same `ObservableDerived<V?>`, read with `value` and followed with `stream`, under the name of the selector it is: `prices.key('eur').stream`.
 * Two NaN are the same value everywhere: `ObservableList`, `ObservableMap` and `ObservableSet` no longer tell their listeners when they are set again to the same items holding NaN, and the default `same` of `ComputedObservable` no longer emits a NaN read again on the web, as it already did not on the VM. `ObservableValue` already behaved this way.
+
+| Removed | Replacement |
+|---|---|
+| `ObservableMap.watch(key)` | `ObservableMap.key(key)` |
+
+### Features
+
+* Adds the `Initializable` mixin, the setup lifecycle of a class built cheaply then set up by `initialize`: `isInitialized` as an `Observable<bool>`, `initializing(setup)` that runs one setup at a time (a second call shares the running one, a call after it completed returns at once, a call after it failed tries again), `checkInitialized()` for the members that need the setup, and `disposing(teardown)` that waits for a running setup, does nothing when there is nothing to tear down, and allows a new `initialize` after it.
+* Adds `NotInitializedError`, the `Error` that `checkInitialized()` throws, whose message names the class and says to await `initialize()` first.
 
 ### Documentation
 
 * `ObservableDerived`, `map`, `combineWith` and `Combined` say that their `value` catches up at the next microtask after a change, and that a source feeding another may be seen half changed; `select` and `ComputedObservable` read a value now.
 * `ObservableValue.isDistinct` says that `0.0` and `-0.0` are the same value, as with `==`.
 * `ComputedObservable.stream` says that a change told in the same turn as the end of the changes is not read.
+
+### Migration
+
+* Run `dart fix --apply`: it replaces each `map.watch(key)` with `map.key(key)`, also in a file that reaches `ObservableMap` through a package that exports this one. By hand, the change reads:
+
+  ```dart
+  final euro = prices.key('eur');
+  euro.stream.listen(show);
+  ```
 
 ## 3.0.4
 
