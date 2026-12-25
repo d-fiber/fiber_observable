@@ -32,43 +32,24 @@ import 'package:observable_example/src/size.dart';
 
 final class Showcase {
   final ObservableObject<Duration> elapsed = ObservableObject(value: Duration.zero);
-
   final ObservableBoolean isOn = ObservableBoolean();
-
   final ObservableInt count = ObservableInt(value: 0, min: 0, max: 10);
-
   final ObservableDouble volume = ObservableDouble(value: 0.5, min: 0, max: 1);
-
   final ObservableNum amount = ObservableNum(value: 0, min: 0);
-
   final ObservableString name = ObservableString();
-
   final ObservableEnum<Size> size = ObservableEnum(value: Size.medium, values: Size.values);
-
   final ObservableBooleanOrNull isAccepted = ObservableBooleanOrNull();
-
   final ObservableIntOrNull rating = ObservableIntOrNull(min: 1, max: 5);
-
   final ObservableDoubleOrNull temperature = ObservableDoubleOrNull(min: -50, max: 60);
-
   final ObservableNumOrNull discount = ObservableNumOrNull(min: 0);
-
   final ObservableStringOrNull selected = ObservableStringOrNull();
-
   final ObservableEnumOrNull<Size> pickedSize = ObservableEnumOrNull(values: Size.values);
-
   final ObservableObjectOrNull<DateTime> lastSync = ObservableObjectOrNull();
-
   final ObservableObject<StringBuffer> log = ObservableObject(value: StringBuffer());
-
   final ObservableList<String> items = ObservableList();
-
   final ObservableSet<String> tags = ObservableSet();
-
   final ObservableMap<String, int> scores = ObservableMap();
-
   late final ObservableDerived<String> greeting = name.map((name) => name.isEmpty ? 'Hello' : 'Hello, $name');
-
   late final ObservableDerived<String> summary = Combined.of3(
     a: count,
     b: size,

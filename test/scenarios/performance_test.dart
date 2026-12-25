@@ -41,45 +41,45 @@ void main() {
     // Arrange
     final count = ObservableInt(value: 0);
     var received = 0;
-    count.stream.listen((value) => received++);
-    final watch = Stopwatch()..start();
+    count.stream.listen((_) => received++);
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var step = 0; step < 100000; step++) {
       count.increment();
     }
     await Recorder.flush();
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(received, 100001);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 
   test('10 000 subscribers each get every change in time', () async {
     // Arrange
     final count = ObservableInt(value: 0);
     var received = 0;
-    final subscriptions = [for (var index = 0; index < 10000; index++) count.stream.listen((value) => received++)];
-    final watch = Stopwatch()..start();
+    final subscriptions = [for (var index = 0; index < 10000; index++) count.stream.listen((_) => received++)];
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var step = 0; step < 10; step++) {
       count.increment();
     }
     await Recorder.flush();
-    watch.stop();
-    await Future.wait([for (final subscription in subscriptions) subscription.cancel()]);
+    stopwatch.stop();
+    await Future.wait(subscriptions.map((subscription) => subscription.cancel()));
 
     // Assert
     expect(received, 10000 * 11);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 
   test('a combination of 1000 sources follows 100 changes in time', () async {
     // Arrange
     final sources = [for (var index = 0; index < 1000; index++) ObservableInt(value: 0)];
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
     final sum = Combined.ofList(
       sources: sources,
       combine: (values) => values.fold<int>(0, (sum, value) => sum + value),
@@ -90,59 +90,59 @@ void main() {
       sources[index * 10].increment();
     }
     await Recorder.flush();
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(sum.value, 100);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 
   test('10 000 values derived from one source follow it in time', () async {
     // Arrange
     final count = ObservableInt(value: 0);
     final derived = [for (var index = 0; index < 10000; index++) count.map((count) => count + index)];
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     count.increment();
     await Recorder.flush();
-    watch.stop();
-    await Future.wait([for (final value in derived) value.close()]);
+    stopwatch.stop();
+    await Future.wait(derived.map((value) => value.close()));
 
     // Assert
     expect(derived.last.value, 10000);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 
   test('10 000 items added one by one stay in time', () {
     // Arrange
     final items = ObservableList<int>();
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var index = 0; index < 10000; index++) {
       items.add(index);
     }
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(items.length, 10000);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 
   test('100 000 moves through an enum stay in time', () {
     // Arrange
     final step = ObservableEnum(value: _Step.one, values: _Step.values);
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var move = 0; move < 100000; move++) {
       step.next();
     }
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(step.value, _Step.two);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 5)));
   });
 }

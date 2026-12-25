@@ -134,7 +134,7 @@ void main() {
       await Recorder.flush();
 
       // Assert
-      expect([for (final map in recorder.values) map.values.single], [1, 2]);
+      expect(recorder.values.map((map) => map.values.single), [1, 2]);
     });
 
     test('sees an int past 2^53 and the double nearest to it as two parts', () async {

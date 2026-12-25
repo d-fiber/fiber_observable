@@ -77,8 +77,8 @@ void main() {
     tags
       ..addAll(['a', 'b', 'a'])
       ..removeAll(['z'])
-      ..removeWhere((tag) => false)
-      ..modify((set) {})
+      ..removeWhere((_) => false)
+      ..modify((_) {})
       ..value = {'b', 'a'};
     await Recorder.flush();
 
@@ -153,16 +153,16 @@ void main() {
   test('a set of 100 000 items toggles in time', () {
     // Arrange
     final tags = ObservableSet<int>(List<int>.generate(100000, (i) => i));
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var round = 0; round < 10; round++) {
       tags.toggle(round);
     }
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(tags.length, 99990);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 3)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
   });
 }

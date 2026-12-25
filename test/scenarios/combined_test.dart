@@ -279,7 +279,7 @@ void main() {
       b.value = 2;
       a.value = 8;
       await Recorder.flush();
-    }, (error, stack) => errors.add(error));
+    }, (error, _) => errors.add(error));
 
     // Assert
     expect(errors, hasLength(1));
