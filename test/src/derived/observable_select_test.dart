@@ -123,6 +123,57 @@ void main() {
       expect(recorder.values, hasLength(1));
     });
 
+    test('sees a change of the values kept under a NaN key', () async {
+      // Arrange
+      final count = ObservableInt(value: 1);
+      final part = count.select((value) => {double.nan: value});
+      final recorder = Recorder(part.stream);
+
+      // Act
+      count.value = 2;
+      await Recorder.flush();
+
+      // Assert
+      expect([for (final map in recorder.values) map.values.single], [1, 2]);
+    });
+
+    test('sees an int past 2^53 and the double nearest to it as two parts', () async {
+      // Arrange
+      final exact = int.parse('9007199254740993');
+      final isRounded = ObservableBoolean();
+      final part = isRounded.select<num>((value) => value ? exact.toDouble() : exact);
+      final recorder = Recorder(part.stream);
+
+      // Act
+      isRounded.set(true);
+      await Recorder.flush();
+
+      // Assert
+      expect(recorder.values, hasLength(2));
+    }, testOn: 'vm');
+
+    test('compares parts nested a hundred thousand levels deep', () async {
+      // Arrange
+      final leaf = ObservableInt(value: 0);
+      final part = leaf.select((value) {
+        Object nested = value ~/ 2;
+        for (var depth = 0; depth < 100000; depth++) {
+          nested = [nested];
+        }
+        return nested;
+      });
+      final recorder = Recorder(part.stream);
+
+      // Act
+      leaf.value = 1;
+      await Recorder.flush();
+      leaf.value = 2;
+      await Recorder.flush();
+
+      // Assert
+      expect(recorder.values, hasLength(2));
+    });
+
     test('gives each listener its own following', () async {
       // Arrange
       final count = ObservableInt(value: 0);

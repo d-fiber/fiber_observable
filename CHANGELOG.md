@@ -1,3 +1,7 @@
+## 3.0.4
+
+* Requires `fiber_parity` 2.0.0 or later, its latest version. `select` now sees a change of the values kept under a NaN key, sees an `int` past 2^53 and the nearest `double` as two parts on the VM, and compares parts nested a hundred thousand levels deep without a `StackOverflowError`.
+
 ## 3.0.3
 
 * The `setTrue()` and `setFalse()` fix no longer looks through `package:fiber_app/fiber_app.dart`, which fiber_app 7 removed. It runs through `package:fiber_app/mobile.dart`, `desktop.dart` and `web.dart`.
