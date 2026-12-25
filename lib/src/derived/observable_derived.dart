@@ -34,7 +34,7 @@ import 'package:fiber_observable/src/values/observable_value.dart';
 /// and followed but never set by hand: it follows its sources.
 ///
 /// `map`, `combineWith`, `Combined`, `ObservableObject.select` and
-/// `ObservableMap.watch` give one. It emits only when the result changes,
+/// `ObservableMap.key` give one. It emits only when the result changes,
 /// and closes by itself when its sources end; [close] stops it sooner,
 /// when the screen that reads it goes away first.
 ///

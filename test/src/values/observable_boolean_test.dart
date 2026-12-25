@@ -35,25 +35,25 @@ import '../../support/recorder.dart';
 void main() {
   test('a boolean turns on, off and over', () {
     // Arrange
-    final isOpen = ObservableBoolean();
+    final isExpanded = ObservableBoolean();
 
     // Act
-    isOpen.toggle();
-    final isOpenAfterToggle = isOpen.isTrue;
-    isOpen.set(false);
+    isExpanded.toggle();
+    final isExpandedAfterToggle = isExpanded.isTrue;
+    isExpanded.set(false);
 
     // Assert
-    expect(isOpenAfterToggle, isTrue);
-    expect(isOpen.isFalse, isTrue);
+    expect(isExpandedAfterToggle, isTrue);
+    expect(isExpanded.isFalse, isTrue);
   });
 
   test('set gives the value it is told and emits only a change', () async {
     // Arrange
-    final isOpen = ObservableBoolean();
-    final recorder = Recorder(isOpen.stream);
+    final isExpanded = ObservableBoolean();
+    final recorder = Recorder(isExpanded.stream);
 
     // Act
-    isOpen
+    isExpanded
       ..set(true)
       ..set(true)
       ..set(false);
@@ -61,6 +61,6 @@ void main() {
 
     // Assert
     expect(recorder.values, [false, true, false]);
-    expect(isOpen.isFalse, isTrue);
+    expect(isExpanded.isFalse, isTrue);
   });
 }

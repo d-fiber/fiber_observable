@@ -37,4 +37,7 @@ void main() {
   final isNewsAccepted = ObservableBooleanOrNull();
   isNewsAccepted.setTrue();
   isNewsAccepted.setFalse();
+
+  final prices = ObservableMap<String, int>({'eur': 1});
+  prices.watch('eur');
 }

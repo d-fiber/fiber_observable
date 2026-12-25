@@ -52,6 +52,6 @@ final class ObservableBoolean extends ObservableValue<bool> {
   /// Turns `true` into `false` and `false` into `true`.
   void toggle() => value = !value;
 
-  /// Sets the value to [isTrue], such as `isOpen.set(true)`.
+  /// Sets the value to [isTrue], such as `isExpanded.set(true)`.
   void set(bool isTrue) => update((_) => isTrue);
 }

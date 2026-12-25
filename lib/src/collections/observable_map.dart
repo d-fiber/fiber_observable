@@ -46,7 +46,7 @@ const MapEquality<Object?, Object?> _equality = MapEquality<Object?, Object?>(
 /// final prices = ObservableMap<String, double>();
 /// prices['eur'] = 12;
 /// prices.update(key: 'eur', change: (price) => price * 1.2);
-/// final euro = prices.watch('eur');
+/// final euro = prices.key('eur');
 /// ```
 final class ObservableMap<K, V> extends ObservableCollection<Map<K, V>> {
   /// An observable map of [entries], empty when none are given.
@@ -98,8 +98,14 @@ final class ObservableMap<K, V> extends ObservableCollection<Map<K, V>> {
   /// The value of [key], `null` while there is none, updated only when
   /// that value changes, read-only.
   ///
-  /// It closes with this map.
-  ObservableDerived<V?> watch(K key) =>
+  /// It closes with this map, or sooner with its own `close()`.
+  ///
+  /// ```dart
+  /// final euro = prices.key('eur');
+  /// euro.value; // 12.0, or null when 'eur' has no price
+  /// euro.stream.listen(show); // 12.0, then each new price of 'eur'
+  /// ```
+  ObservableDerived<V?> key(K key) =>
       ObservableDerived<V?>.fromStream(source: stream.skip(1).map((map) => map[key]), initial: value[key]);
 
   @protected

@@ -54,10 +54,10 @@ void main() {
     expect(() => prices.value['x'] = 1, throwsUnsupportedError);
   });
 
-  test('watch follows one key and skips the changes of the others', () async {
+  test('key follows one key and skips the changes of the others', () async {
     // Arrange
     final prices = ObservableMap<String, int>({'eur': 10});
-    final euro = prices.watch('eur');
+    final euro = prices.key('eur');
     final recorder = Recorder(euro.stream);
 
     // Act

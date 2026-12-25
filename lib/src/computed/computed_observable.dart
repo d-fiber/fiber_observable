@@ -181,12 +181,12 @@ final class _PendingReads {
 
   void add(void Function() read) {
     if (_reads.isEmpty) {
-      scheduleMicrotask(_runAll);
+      scheduleMicrotask(_run);
     }
     _reads.add(read);
   }
 
-  void _runAll() {
+  void _run() {
     final reads = _reads;
     _reads = [];
     for (final read in reads) {
