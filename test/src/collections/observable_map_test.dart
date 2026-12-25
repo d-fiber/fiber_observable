@@ -95,4 +95,18 @@ void main() {
     // Assert
     expect(prices.value, {'eur': 1});
   });
+
+  test('a map holding NaN set again to the same entries emits nothing', () async {
+    // Arrange
+    final rates = ObservableMap<String, double>({'eur': double.nan});
+    final recorder = Recorder(rates.stream);
+    await Recorder.flush();
+
+    // Act
+    rates.value = {'eur': double.nan};
+    await Recorder.flush();
+
+    // Assert
+    expect(recorder.values, hasLength(1));
+  });
 }

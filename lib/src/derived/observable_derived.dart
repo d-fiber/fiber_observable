@@ -38,6 +38,10 @@ import 'package:fiber_observable/src/values/observable_value.dart';
 /// and closes by itself when its sources end; [close] stops it sooner,
 /// when the screen that reads it goes away first.
 ///
+/// It hears about a change of its sources at the next microtask, as every
+/// listener does, so [value] gives the result of before until then. For a
+/// result read from the source each time it is asked for, use `select`.
+///
 /// ```dart
 /// final isOffline = isReachable.map((isReachable) => !isReachable);
 /// isOffline.value;

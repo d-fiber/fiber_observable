@@ -29,10 +29,14 @@
 
 import 'package:collection/collection.dart';
 import 'package:fiber_observable/src/collections/observable_collection.dart';
+import 'package:fiber_observable/src/core/same_value.dart';
 import 'package:fiber_observable/src/derived/observable_derived.dart';
 import 'package:meta/meta.dart';
 
-const MapEquality<Object?, Object?> _equality = MapEquality<Object?, Object?>();
+const MapEquality<Object?, Object?> _equality = MapEquality<Object?, Object?>(
+  keys: SameValueEquality(),
+  values: SameValueEquality(),
+);
 
 /// A map changed key by key.
 ///

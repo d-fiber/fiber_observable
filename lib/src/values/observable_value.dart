@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_observable/src/core/mutable_observable.dart';
+import 'package:fiber_observable/src/core/same_value.dart';
 import 'package:fiber_observable/src/errors/observable_error.dart';
 
 /// A value replaced whole, the base of the typed values of this package.
@@ -41,6 +42,10 @@ import 'package:fiber_observable/src/errors/observable_error.dart';
 /// wraps one in a read-only `ObservableDerived`.
 base class ObservableValue<T> extends MutableObservable<T> {
   /// Whether a value equal to the value now is left out, `true` by default.
+  ///
+  /// Equal means `==`, and two NaN are equal too. As with `==`, `0.0` and
+  /// `-0.0` are the same value, so setting one over the other tells no
+  /// listener; give `isDistinct: false` to tell every value set.
   final bool isDistinct;
 
   /// An observable of [value], until the next one is set.
@@ -66,7 +71,7 @@ base class ObservableValue<T> extends MutableObservable<T> {
   /// Throws an [ObservableClosedError] when the value changes after
   /// `close()`.
   set value(T value) {
-    if (isDistinct && _isSame(value, this.value)) {
+    if (isDistinct && isSameValue(value, this.value)) {
       return;
     }
     emit(value);
@@ -88,11 +93,4 @@ base class ObservableValue<T> extends MutableObservable<T> {
 
   @override
   void reset() => value = initial;
-
-  bool _isSame(T next, T previous) {
-    if (identical(next, previous) || next == previous) {
-      return true;
-    }
-    return next is double && previous is double && next.isNaN && previous.isNaN;
-  }
 }

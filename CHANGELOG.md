@@ -1,3 +1,15 @@
+## Unreleased
+
+### Breaking changes
+
+* Two NaN are the same value everywhere: `ObservableList`, `ObservableMap` and `ObservableSet` no longer tell their listeners when they are set again to the same items holding NaN, and the default `same` of `ComputedObservable` no longer emits a NaN read again on the web, as it already did not on the VM. `ObservableValue` already behaved this way.
+
+### Documentation
+
+* `ObservableDerived`, `map`, `combineWith` and `Combined` say that their `value` catches up at the next microtask after a change, and that a source feeding another may be seen half changed; `select` and `ComputedObservable` read a value now.
+* `ObservableValue.isDistinct` says that `0.0` and `-0.0` are the same value, as with `==`.
+* `ComputedObservable.stream` says that a change told in the same turn as the end of the changes is not read.
+
 ## 3.0.4
 
 * Requires `fiber_parity` 2.0.0 or later, its latest version. `select` now sees a change of the values kept under a NaN key, sees an `int` past 2^53 and the nearest `double` as two parts on the VM, and compares parts nested a hundred thousand levels deep without a `StackOverflowError`.

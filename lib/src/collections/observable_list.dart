@@ -29,9 +29,10 @@
 
 import 'package:collection/collection.dart';
 import 'package:fiber_observable/src/collections/observable_collection.dart';
+import 'package:fiber_observable/src/core/same_value.dart';
 import 'package:meta/meta.dart';
 
-const ListEquality<Object?> _equality = ListEquality<Object?>();
+const ListEquality<Object?> _equality = ListEquality<Object?>(SameValueEquality());
 
 /// A list changed item by item.
 ///

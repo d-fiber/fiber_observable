@@ -226,4 +226,18 @@ void main() {
     // Assert
     expect(items.value, [1]);
   });
+
+  test('a list holding NaN set again to the same items emits nothing', () async {
+    // Arrange
+    final samples = ObservableList<double>([1, double.nan]);
+    final recorder = Recorder(samples.stream);
+    await Recorder.flush();
+
+    // Act
+    samples.value = [1, double.nan];
+    await Recorder.flush();
+
+    // Assert
+    expect(recorder.values, hasLength(1));
+  });
 }
