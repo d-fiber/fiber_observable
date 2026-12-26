@@ -229,8 +229,8 @@ abstract final class Combined {
     required List<Observable<T>> sources,
     required R Function(List<T> values) combine,
   }) => ObservableDerived<R>.fromStream(
-    source: Rx.combineLatestList([for (final source in sources) _valuesOf(source)]).skip(1).map(combine),
-    initial: combine([for (final source in sources) source.value]),
+    source: Rx.combineLatestList(sources.map(_valuesOf)).skip(1).map(combine),
+    initial: combine(sources.map((source) => source.value).toList()),
   );
 
   /// The value [source] holds now, then each change of it, so that the

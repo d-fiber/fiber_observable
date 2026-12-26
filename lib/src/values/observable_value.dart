@@ -71,9 +71,7 @@ base class ObservableValue<T> extends MutableObservable<T> {
   /// Throws an [ObservableClosedError] when the value changes after
   /// `close()`.
   set value(T value) {
-    if (isDistinct && isSameValue(value, this.value)) {
-      return;
-    }
+    if (isDistinct && isSameValue(value, this.value)) return;
     emit(value);
   }
 

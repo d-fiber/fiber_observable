@@ -77,7 +77,7 @@ void main() {
 
     // Act
     prices['eur'] = 10;
-    prices.removeWhere((key, price) => price > 100);
+    prices.removeWhere((_, price) => price > 100);
     await Recorder.flush();
 
     // Assert

@@ -114,7 +114,7 @@ void main() {
     // Act
     items[0] = 10;
     items.updateAt(index: 1, change: (item) => item * 10);
-    final updated = items.updateWhere(test: (item) => item < 10, change: (item) => 0);
+    final updated = items.updateWhere(test: (item) => item < 10, change: (_) => 0);
 
     // Assert
     expect(items.value, [10, 20, 0]);

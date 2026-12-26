@@ -152,9 +152,7 @@ mixin Initializable {
       // The first await always suspends, so `_teardown` holds this future
       // before the `finally` below clears it.
       await _settled(_setup);
-      if (_isInitialized.isFalse) {
-        return;
-      }
+      if (_isInitialized.isFalse) return;
       _setup = null;
       try {
         await teardown();

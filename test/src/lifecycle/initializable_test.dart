@@ -63,7 +63,7 @@ void main() {
     final store = _Store();
 
     // Act
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
 
     // Assert
     expect(store.isInitialized.value, isTrue);
@@ -74,10 +74,10 @@ void main() {
   test('initialize called again after it completed returns at once and ignores its arguments', () async {
     // Arrange
     final store = _Store();
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
 
     // Act
-    await store.initialize(name: 'rates');
+    await store.initialize('rates');
 
     // Assert
     expect(store.setups, 1);
@@ -91,8 +91,8 @@ void main() {
     final store = _Store(gate: gate);
 
     // Act
-    final first = store.initialize(name: 'prices');
-    final second = store.initialize(name: 'rates');
+    final first = store.initialize('prices');
+    final second = store.initialize('rates');
     gate.complete();
     await Future.wait([first, second]);
 
@@ -107,10 +107,10 @@ void main() {
     final store = _Store(failures: 1);
 
     // Act
-    final failed = store.initialize(name: 'prices');
+    final failed = store.initialize('prices');
     await expectLater(failed, throwsA(isA<StateError>()));
     final isInitializedAfterFailure = store.isInitialized.value;
-    await store.initialize(name: 'rates');
+    await store.initialize('rates');
 
     // Assert
     expect(isInitializedAfterFailure, isFalse);
@@ -124,8 +124,8 @@ void main() {
     final store = _Store(failures: 1, isFailingAtOnce: true);
 
     // Act
-    await expectLater(store.initialize(name: 'prices'), throwsA(isA<StateError>()));
-    await store.initialize(name: 'rates');
+    await expectLater(store.initialize('prices'), throwsA(isA<StateError>()));
+    await store.initialize('rates');
 
     // Assert
     expect(store.read(), 'rates');
@@ -134,11 +134,11 @@ void main() {
   test('initialize after dispose sets the object up again', () async {
     // Arrange
     final store = _Store();
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
     await store.dispose();
 
     // Act
-    await store.initialize(name: 'rates');
+    await store.initialize('rates');
 
     // Assert
     expect(store.isInitialized.value, isTrue);
@@ -161,7 +161,7 @@ void main() {
   test('dispose twice tears down once', () async {
     // Arrange
     final store = _Store();
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
 
     // Act
     await store.dispose();
@@ -176,7 +176,7 @@ void main() {
   test('two dispose calls at the same time share one teardown', () async {
     // Arrange
     final store = _Store();
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
 
     // Act
     await Future.wait([store.dispose(), store.dispose()]);
@@ -189,7 +189,7 @@ void main() {
     // Arrange
     final gate = Completer<void>();
     final store = _Store(gate: gate);
-    final setup = store.initialize(name: 'prices');
+    final setup = store.initialize('prices');
 
     // Act
     final disposed = store.dispose();
@@ -209,7 +209,7 @@ void main() {
     // Arrange
     final gate = Completer<void>();
     final store = _Store(gate: gate, failures: 1);
-    final setup = store.initialize(name: 'prices');
+    final setup = store.initialize('prices');
 
     // Act
     final disposed = store.dispose();
@@ -226,12 +226,12 @@ void main() {
     // Arrange
     final teardownGate = Completer<void>();
     final store = _Store(teardownGate: teardownGate);
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
     final disposed = store.dispose();
     await Recorder.flush();
 
     // Act
-    final setup = store.initialize(name: 'rates');
+    final setup = store.initialize('rates');
     await Recorder.flush();
     final setupsBeforeTeardownEnds = store.setups;
     teardownGate.complete();
@@ -247,7 +247,7 @@ void main() {
   test('a teardown that throws still turns isInitialized false', () async {
     // Arrange
     final store = _Store(isTeardownFailing: true);
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
 
     // Act
     final disposed = store.dispose();
@@ -263,11 +263,11 @@ void main() {
     final recorder = Recorder(store.isInitialized.stream);
 
     // Act
-    await store.initialize(name: 'prices');
+    await store.initialize('prices');
     await Recorder.flush();
     await store.dispose();
     await Recorder.flush();
-    await store.initialize(name: 'rates');
+    await store.initialize('rates');
     await Recorder.flush();
 
     // Assert
@@ -297,7 +297,7 @@ final class _Store with Initializable {
     this.isTeardownFailing = false,
   });
 
-  Future<void> initialize({required String name}) => initializing(() => _setUp(name));
+  Future<void> initialize(String name) => initializing(() => _setUp(name));
 
   String read() {
     checkInitialized();
