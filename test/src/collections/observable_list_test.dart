@@ -114,7 +114,7 @@ void main() {
     // Act
     items[0] = 10;
     items.updateAt(index: 1, change: (item) => item * 10);
-    final updated = items.updateWhere(test: (item) => item < 10, change: (item) => 0);
+    final updated = items.updateWhere(test: (item) => item < 10, change: (_) => 0);
 
     // Assert
     expect(items.value, [10, 20, 0]);
@@ -225,5 +225,19 @@ void main() {
 
     // Assert
     expect(items.value, [1]);
+  });
+
+  test('a list holding NaN set again to the same items emits nothing', () async {
+    // Arrange
+    final samples = ObservableList<double>([1, double.nan]);
+    final recorder = Recorder(samples.stream);
+    await Recorder.flush();
+
+    // Act
+    samples.value = [1, double.nan];
+    await Recorder.flush();
+
+    // Assert
+    expect(recorder.values, hasLength(1));
   });
 }

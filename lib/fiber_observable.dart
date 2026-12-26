@@ -57,6 +57,8 @@ export 'package:fiber_observable/src/derived/observable_derive.dart';
 export 'package:fiber_observable/src/derived/observable_derived.dart';
 export 'package:fiber_observable/src/derived/observable_select.dart';
 export 'package:fiber_observable/src/errors/observable_error.dart';
+export 'package:fiber_observable/src/lifecycle/initializable.dart';
+export 'package:fiber_observable/src/lifecycle/not_initialized_error.dart';
 export 'package:fiber_observable/src/values/numbers/observable_bounded.dart';
 export 'package:fiber_observable/src/values/numbers/observable_bounded_or_null.dart';
 export 'package:fiber_observable/src/values/numbers/observable_double.dart';

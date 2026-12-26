@@ -43,4 +43,7 @@ void main() {
   isNewsAccepted
     ..setTrue()
     ..setFalse();
+
+  final prices = ObservableMap<String, int>({'eur': 1});
+  prices.watch('eur');
 }

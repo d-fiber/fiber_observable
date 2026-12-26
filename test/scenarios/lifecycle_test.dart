@@ -294,7 +294,7 @@ void main() {
         ..addError(const FormatException('source'))
         ..add(2);
       await Recorder.flush();
-    }, (error, stack) => errors.add(error));
+    }, (error, _) => errors.add(error));
 
     // Assert
     expect(errors, [isFormatException]);

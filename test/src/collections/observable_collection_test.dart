@@ -42,7 +42,7 @@ void main() {
     ];
 
     // Act
-    final lengths = [for (final collection in collections) collection.length];
+    final lengths = collections.map((collection) => collection.length).toList();
 
     // Assert
     expect(lengths, [0, 0, 0]);
@@ -136,7 +136,7 @@ void main() {
     final items = ObservableList<int>();
 
     // Act
-    void changeInside() => items.modify((contents) => items.add(1));
+    void changeInside() => items.modify((_) => items.add(1));
 
     // Assert
     expect(changeInside, throwsA(isA<ObservableReentrantChangeError>()));

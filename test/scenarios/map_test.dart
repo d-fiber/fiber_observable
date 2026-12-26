@@ -46,7 +46,7 @@ void main() {
       ..update(key: 'a', change: (price) => price + 10)
       ..update(key: 'e', change: (price) => price, ifAbsent: () => 5)
       ..remove('b')
-      ..removeWhere((key, price) => price > 4)
+      ..removeWhere((_, price) => price > 4)
       ..modify((map) => map['f'] = 6)
       ..clear();
     await Recorder.flush();
@@ -78,7 +78,7 @@ void main() {
     prices
       ..addAll(const {})
       ..addAll({'b': 2})
-      ..removeWhere((key, price) => false)
+      ..removeWhere((_, _) => false)
       ..update(key: 'a', change: (price) => price)
       ..value = {'b': 2, 'a': 1};
     await Recorder.flush();
@@ -186,10 +186,10 @@ void main() {
     expect(prices.value, {'a': 1});
   });
 
-  test('watch follows one key, ignores the others, and sees it removed', () async {
+  test('key follows one key, ignores the others, and sees it removed', () async {
     // Arrange
     final prices = ObservableMap<String, int>({'eur': 1});
-    final euro = prices.watch('eur');
+    final euro = prices.key('eur');
     final recorder = Recorder(euro.stream);
 
     // Act
@@ -203,12 +203,12 @@ void main() {
     expect(recorder.values, [1, 3, null, 4]);
   });
 
-  test('watch of a key absent from the start reads null', () {
+  test('key reads null for a key absent from the start', () {
     // Arrange
     final prices = ObservableMap<String, int>();
 
     // Act
-    final missing = prices.watch('eur');
+    final missing = prices.key('eur');
 
     // Assert
     expect(missing.value, isNull);
@@ -217,16 +217,16 @@ void main() {
   test('a map of 100 000 entries changes in time', () {
     // Arrange
     final prices = ObservableMap<int, int>({for (var key = 0; key < 100000; key++) key: key});
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var round = 0; round < 10; round++) {
       prices[round] = -round;
     }
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(prices[9], -9);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 3)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
   });
 }

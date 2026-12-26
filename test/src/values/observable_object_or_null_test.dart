@@ -59,7 +59,7 @@ void main() {
     var calls = 0;
 
     // Act
-    user.mutate((user) => calls++);
+    user.mutate((_) => calls++);
     await Recorder.flush();
 
     // Assert

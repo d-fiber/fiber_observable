@@ -189,7 +189,7 @@ void main() {
         ..increment()
         ..increment();
       await Recorder.flush();
-    }, (error, stack) => errors.add(error));
+    }, (error, _) => errors.add(error));
 
     // Assert
     expect(errors, [isStateError]);

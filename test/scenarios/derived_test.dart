@@ -177,7 +177,7 @@ void main() {
       await Recorder.flush();
       count.value = 4;
       await Recorder.flush();
-    }, (error, stack) => errors.add(error));
+    }, (error, _) => errors.add(error));
 
     // Assert
     expect(errors, hasLength(1));

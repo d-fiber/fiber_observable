@@ -41,7 +41,7 @@ final class _Task with Parity {
   const _Task(this.title);
 
   @override
-  void props(ParityProps props) => props.value('title', title);
+  void props(ParityProps props) => props.value(name: 'title', value: title);
 }
 
 void main() {
@@ -134,7 +134,7 @@ void main() {
       await Recorder.flush();
 
       // Assert
-      expect([for (final map in recorder.values) map.values.single], [1, 2]);
+      expect(recorder.values.map((map) => map.values.single), [1, 2]);
     });
 
     test('sees an int past 2^53 and the double nearest to it as two parts', () async {

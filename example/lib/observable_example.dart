@@ -29,5 +29,6 @@
 
 library;
 
+export 'package:observable_example/src/scoreboard.dart';
 export 'package:observable_example/src/showcase.dart';
 export 'package:observable_example/src/size.dart';

@@ -31,6 +31,7 @@ import 'dart:async';
 
 import 'package:fiber_observable/src/computed/observable_equality.dart';
 import 'package:fiber_observable/src/core/observable.dart';
+import 'package:fiber_observable/src/core/same_value.dart';
 
 /// A value read where it lives, such as a count of rows in a database,
 /// rather than held in memory: [value] reads it now, and [stream] reads it
@@ -61,6 +62,10 @@ base class ComputedObservable<T> implements Observable<T> {
   /// The value read when a listener starts, then each new value after a
   /// change, for as long as the changes go on.
   ///
+  /// The stream ends when the changes end. A change told in the same turn
+  /// as that end is not read: read [value] once more if the last value
+  /// matters, such as the count of a store that closes.
+  ///
   /// A read that throws reaches the listener as an error, and the stream
   /// goes on with the next read. Any number of listeners may follow it. A
   /// paused listener reads nothing: when it resumes, it reads once if a
@@ -70,19 +75,15 @@ base class ComputedObservable<T> implements Observable<T> {
     (listener) => _Following<T>(observable: this, listener: listener).start(),
   );
 
-  /// An observable of what [read] gives, read again after each event of
-  /// the stream [changes] gives.
+  /// An observable of what `read` gives, read again after each event of
+  /// the stream `changes` gives.
   ///
-  /// [changes] is called for each new listener and must not throw; it
+  /// `changes` is called for each new listener and must not throw; it
   /// gives `Stream.empty()` when there is nothing to follow. [same] tells
-  /// whether two reads give the same value, with `==` by default.
-  ComputedObservable({
-    required T Function() read,
-    required Stream<void> Function() changes,
-    ObservableEquality<T>? same,
-  }) : _read = read,
-       _changes = changes,
-       _same = same ?? ((previous, next) => identical(previous, next) || previous == next);
+  /// whether two reads give the same value, with `==` by default, two NaN
+  /// counted as the same on every platform.
+  ComputedObservable({required this._read, required this._changes, ObservableEquality<T>? same})
+    : _same = same ?? isSameValue;
 
   /// The value read now, each time it is asked for.
   ///
@@ -175,12 +176,12 @@ final class _PendingReads {
 
   void add(void Function() read) {
     if (_reads.isEmpty) {
-      scheduleMicrotask(_runAll);
+      scheduleMicrotask(_run);
     }
     _reads.add(read);
   }
 
-  void _runAll() {
+  void _run() {
     final reads = _reads;
     _reads = [];
     for (final read in reads) {

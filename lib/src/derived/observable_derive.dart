@@ -37,6 +37,9 @@ extension ObservableDeriveExtension<T> on Observable<T> {
   /// What [select] makes of this value, kept up to date, and updated only
   /// when the result changes, read-only.
   ///
+  /// The result catches up at the next microtask after a change; use
+  /// `select` for a result read now.
+  ///
   /// ```dart
   /// final isReachable = ObservableBoolean();
   /// final isOffline = isReachable.map((isReachable) => !isReachable);
@@ -46,6 +49,9 @@ extension ObservableDeriveExtension<T> on Observable<T> {
 
   /// What [combine] makes of this value and the value of [other], kept up
   /// to date when either changes, read-only.
+  ///
+  /// The result catches up at the next microtask after a change, as with
+  /// `Combined`.
   ///
   /// ```dart
   /// final canSync = isOnline.combineWith(

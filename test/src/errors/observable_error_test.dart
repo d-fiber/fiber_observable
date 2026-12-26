@@ -45,21 +45,18 @@ void main() {
     ];
 
     // Act
-    final names = [for (final error in errors) error.toString().split(':')];
+    final names = errors.map((error) => error.toString().split(':').first).toList();
 
     // Assert
-    expect(
-      [for (final name in names) name.first],
-      [
-        'ObservableClosedError',
-        'ObservableReentrantChangeError',
-        'ObservableInvalidBoundsError',
-        'ObservableNotANumberError',
-        'ObservableInvalidValuesError',
-        'ObservableUnlistedValueError',
-      ],
-    );
-    expect([for (final error in errors) error.runtimeType.toString()], [for (final name in names) name.first]);
+    expect(names, [
+      'ObservableClosedError',
+      'ObservableReentrantChangeError',
+      'ObservableInvalidBoundsError',
+      'ObservableNotANumberError',
+      'ObservableInvalidValuesError',
+      'ObservableUnlistedValueError',
+    ]);
+    expect(errors.map((error) => error.runtimeType.toString()), names);
   });
 
   test('an error of the closed observable says which type it was', () {

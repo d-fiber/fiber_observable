@@ -171,6 +171,23 @@ void main() {
       await recorder.cancel();
     });
 
+    test('emits NaN read again once, on every platform', () async {
+      // Arrange
+      final writes = StreamController<void>.broadcast(sync: true);
+      addTearDown(writes.close);
+      final ratio = ComputedObservable<double>(read: () => double.nan, changes: () => writes.stream);
+      final recorder = Recorder(ratio.stream);
+      await Recorder.flush();
+
+      // Act
+      writes.add(null);
+      await Recorder.flush();
+
+      // Assert
+      expect(recorder.values, hasLength(1));
+      await recorder.cancel();
+    });
+
     test('compares the values with the equality it is given', () async {
       // Arrange
       final store = _CountStore();

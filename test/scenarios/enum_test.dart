@@ -34,8 +34,6 @@ import '../support/recorder.dart';
 
 enum _Tab { home, search, profile }
 
-enum _Only { one }
-
 void main() {
   test('next wraps from the last value to the first', () {
     // Arrange
@@ -98,9 +96,9 @@ void main() {
     expect(recorder.values, [_Tab.search, _Tab.profile, _Tab.home, _Tab.search]);
   });
 
-  test('an enum of one value never moves and never emits', () async {
+  test('an enum observable of one value never moves and never emits', () async {
     // Arrange
-    final only = ObservableEnum(value: _Only.one, values: _Only.values);
+    final only = ObservableEnum(value: _Tab.home, values: [_Tab.home]);
     final recorder = Recorder(only.stream);
 
     // Act
@@ -112,7 +110,7 @@ void main() {
     await Recorder.flush();
 
     // Assert
-    expect(recorder.values, [_Only.one]);
+    expect(recorder.values, [_Tab.home]);
     expect(only.isFirst && only.isLast, isTrue);
   });
 
@@ -193,7 +191,7 @@ void main() {
     final tab = ObservableEnum(value: _Tab.home, values: const [_Tab.home, _Tab.profile]);
 
     // Act
-    void act() => tab.update((tab) => _Tab.search);
+    void act() => tab.update((_) => _Tab.search);
     tab
       ..next()
       ..reset();

@@ -98,7 +98,7 @@ abstract base class MutableObservable<T> implements Observable<T> {
   Future<void> close() async {
     final followed = [..._followed];
     _followed.clear();
-    await Future.wait([for (final subscription in followed) subscription.cancel()]);
+    await Future.wait(followed.map((subscription) => subscription.cancel()));
     if (!_subject.isClosed) {
       await _subject.close();
     }

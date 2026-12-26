@@ -32,8 +32,15 @@ import 'package:fiber_observable/src/derived/changes_of.dart';
 import 'package:fiber_observable/src/derived/observable_derived.dart';
 import 'package:rxdart/rxdart.dart';
 
-/// One value computed from several observables, always up to date and
+/// One value computed from several observables, kept up to date and
 /// read-only: an [ObservableDerived].
+///
+/// It catches up with a change of a source at the next microtask, like
+/// every listener: right after `cart.add(item)`, `canCheckout.value` still
+/// gives the value of before. When one source also feeds another, such as
+/// a source and its own `map`, a listener may briefly see the new value of
+/// one with the old value of the other. For a value read now and always
+/// consistent, use `select` on one observable or a `ComputedObservable`.
 ///
 /// Use it when something depends on more than one state, for example a
 /// checkout button that is enabled only when the cart has items, the device
@@ -222,8 +229,8 @@ abstract final class Combined {
     required List<Observable<T>> sources,
     required R Function(List<T> values) combine,
   }) => ObservableDerived<R>.fromStream(
-    source: Rx.combineLatestList([for (final source in sources) _valuesOf(source)]).skip(1).map(combine),
-    initial: combine([for (final source in sources) source.value]),
+    source: Rx.combineLatestList(sources.map(_valuesOf)).skip(1).map(combine),
+    initial: combine(sources.map((source) => source.value).toList()),
   );
 
   /// The value [source] holds now, then each change of it, so that the

@@ -55,7 +55,7 @@ void main() {
     items[0] = 4;
     items
       ..updateAt(index: 0, change: (item) => item + 1)
-      ..updateWhere(test: (item) => item == 1, change: (item) => 6)
+      ..updateWhere(test: (item) => item == 1, change: (_) => 6)
       ..removeWhere((item) => item == 6)
       ..retainWhere((item) => item > 0)
       ..toggle(7)
@@ -98,11 +98,11 @@ void main() {
       ..remove(42)
       ..removeWhere((item) => item > 10)
       ..retainWhere((item) => item < 10)
-      ..updateWhere(test: (item) => item > 10, change: (item) => 0)
+      ..updateWhere(test: (item) => item > 10, change: (_) => 0)
       ..updateAt(index: 0, change: (item) => item)
       ..move(from: 1, to: 1)
       ..sort()
-      ..modify((items) {})
+      ..modify((_) {})
       ..value = [1, 2, 3];
     items[2] = 3;
     await Recorder.flush();
@@ -236,7 +236,7 @@ void main() {
 
     // Act
     void act() => items.updateWhere(
-      test: (item) => true,
+      test: (_) => true,
       change: (item) {
         items.clear();
         return item;
@@ -251,7 +251,7 @@ void main() {
   test('the list stays usable after a refused nested change', () {
     // Arrange
     final items = ObservableList<int>([1]);
-    expect(() => items.modify((list) => items.add(2)), throwsA(isA<ObservableReentrantChangeError>()));
+    expect(() => items.modify((_) => items.add(2)), throwsA(isA<ObservableReentrantChangeError>()));
 
     // Act
     items
@@ -375,7 +375,7 @@ void main() {
   test('a list of 100 000 items changes and compares in time', () {
     // Arrange
     final items = ObservableList<int>(List<int>.generate(100000, (i) => i));
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     items
@@ -383,11 +383,11 @@ void main() {
       ..sort()
       ..value = [...items.value]
       ..removeWhere((item) => item.isOdd);
-    watch.stop();
+    stopwatch.stop();
 
     // Assert
     expect(items.length, 50000);
-    expect(watch.elapsed, lessThan(const Duration(seconds: 2)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 2)));
   });
 
   test('where emits only when the accepted items change', () async {
