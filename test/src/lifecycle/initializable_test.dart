@@ -29,6 +29,7 @@
 
 import 'dart:async';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:fiber_observable/fiber_observable.dart';
 import 'package:test/test.dart';
 
@@ -275,6 +276,81 @@ void main() {
     expect(recorder.values, [false, true, false, true]);
     expect(recorder.isDone, isFalse);
     await recorder.cancel();
+  });
+
+  group('across zones', () {
+    const quick = Timeout(Duration(seconds: 5));
+
+    test('dispose outside the fake async zone of the setup completes', () async {
+      // Arrange
+      final store = _Store();
+      fakeAsync((async) {
+        unawaited(store.initialize('prices'));
+        async.flushMicrotasks();
+      });
+
+      // Act
+      await store.dispose();
+
+      // Assert
+      expect(store.teardowns, 1);
+      expect(store.isInitialized.value, isFalse);
+    }, timeout: quick);
+
+    test('initialize again outside the fake async zone of the setup returns at once', () async {
+      // Arrange
+      final store = _Store();
+      fakeAsync((async) {
+        unawaited(store.initialize('prices'));
+        async.flushMicrotasks();
+      });
+
+      // Act
+      await store.initialize('rates');
+
+      // Assert
+      expect(store.setups, 1);
+      expect(store.read(), 'prices');
+    }, timeout: quick);
+
+    test('initialize after a dispose made in a fake async zone sets up outside it', () async {
+      // Arrange
+      final store = _Store();
+      fakeAsync((async) {
+        unawaited(store.initialize('prices'));
+        async.flushMicrotasks();
+        unawaited(store.dispose());
+        async.flushMicrotasks();
+      });
+
+      // Act
+      await store.initialize('rates');
+
+      // Assert
+      expect(store.setups, 2);
+      expect(store.read(), 'rates');
+      expect(store.isInitialized.value, isTrue);
+    }, timeout: quick);
+
+    test('a tear-down disposes what a fake async test body set up', () {
+      // Arrange
+      final store = _Store();
+      addTearDown(() async {
+        // Act
+        await store.dispose();
+
+        // Assert
+        expect(store.teardowns, 1);
+        expect(store.isInitialized.value, isFalse);
+      });
+
+      fakeAsync((async) {
+        unawaited(store.initialize('prices'));
+        async.flushMicrotasks();
+      });
+
+      expect(store.isInitialized.value, isTrue);
+    }, timeout: quick);
   });
 }
 

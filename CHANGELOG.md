@@ -1,3 +1,9 @@
+## 4.0.1
+
+### Fixes
+
+* `dispose()` of an `Initializable` completes when it is called outside the zone that ran the setup, such as from the tear-down of a widget test whose body ran in a fake async zone, where it used to hang. A second `initialize()` returns at once in that case too. Nothing awaits a setup or a teardown that has already ended anymore, and every rule of the lifecycle stays the same.
+
 ## 4.0.0
 
 ### Breaking changes
