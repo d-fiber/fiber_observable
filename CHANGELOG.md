@@ -12,7 +12,7 @@
 ### Features
 
 * Adds the `Initializable` mixin, the setup lifecycle of a class built cheaply then set up by `initialize`: `isInitialized` as an `Observable<bool>`, `initializing(setup)` that runs one setup at a time (a second call shares the running one, a call after it completed returns at once, a call after it failed tries again), `checkInitialized()` for the members that need the setup, and `disposing(teardown)` that waits for a running setup, does nothing when there is nothing to tear down, and allows a new `initialize` after it.
-* Adds `NotInitializedError`, the `Error` that `checkInitialized()` throws, whose message names the class and says to await `initialize()` first.
+* Adds `NotInitializedError(name:, remedy:)`, the `Error` that `checkInitialized()` throws with the name of the class. Its message reads `<name> is not initialized: <remedy>.`, and the remedy is `await initialize() first` unless one is given: a static facade or an extension type passes its own name, `NotInitializedError(name: 'Database')`, and a released lease its own remedy.
 
 ### Documentation
 

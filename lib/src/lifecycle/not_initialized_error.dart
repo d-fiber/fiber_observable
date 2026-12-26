@@ -36,20 +36,33 @@
 ///
 /// ```dart
 /// final store = PricesStore();
-/// store.prices; // throws NotInitializedError
+/// store.prices; // throws NotInitializedError: PricesStore is not initialized: await initialize() first.
 /// await store.initialize();
 /// store.prices; // reads
 /// ```
+///
+/// A class that mixes in `Initializable` gets it from `checkInitialized()`.
+/// A static facade or an extension type, whose `runtimeType` does not say
+/// what it is, throws it with its own [name], and a state with another way
+/// out gives its [remedy]:
+///
+/// ```dart
+/// throw NotInitializedError(name: 'Database'); // Database is not initialized: await initialize() first.
+/// throw NotInitializedError(name: 'JobsDao', remedy: 'lease a new one from Database.lease()');
+/// ```
 final class NotInitializedError extends Error {
-  /// The class of the object that is not initialized.
-  final Type type;
+  /// The name of what is not initialized, such as a class or a facade.
+  final String name;
 
-  /// The error of a member called on an object of [type] before its
-  /// `initialize` completed.
-  NotInitializedError(this.type);
+  /// What to write instead, such as `await initialize() first`.
+  final String remedy;
+
+  /// The error of a member of [name] called before its setup completed,
+  /// which [remedy] tells how to fix.
+  NotInitializedError({required this.name, this.remedy = 'await initialize() first'});
 
   /// What went wrong and what to write instead.
-  String get message => '$type is not initialized: await initialize() first.';
+  String get message => '$name is not initialized: $remedy.';
 
   @override
   String toString() => 'NotInitializedError: $message';

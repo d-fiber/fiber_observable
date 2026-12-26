@@ -47,7 +47,8 @@ void main() {
       act,
       throwsA(
         isA<NotInitializedError>()
-            .having((error) => error.type, 'type', _Store)
+            .having((error) => error.name, 'name', '_Store')
+            .having((error) => error.remedy, 'remedy', 'await initialize() first')
             .having(
               (error) => error.toString(),
               'toString',

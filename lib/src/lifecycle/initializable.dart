@@ -116,7 +116,7 @@ mixin Initializable {
   @protected
   void checkInitialized() {
     if (_isInitialized.isFalse) {
-      throw NotInitializedError(runtimeType);
+      throw NotInitializedError(name: '$runtimeType');
     }
   }
 
