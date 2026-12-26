@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:async';
+
 import 'package:fiber_observable/src/core/observable.dart';
 import 'package:fiber_observable/src/lifecycle/not_initialized_error.dart';
 import 'package:fiber_observable/src/values/observable_boolean.dart';
@@ -102,7 +104,15 @@ mixin Initializable {
   ///     initializing(() async => _database = await Database.connect(path));
   /// ```
   @protected
-  Future<void> initializing(Future<void> Function() setup) => _setup ??= _initialize(setup);
+  Future<void> initializing(Future<void> Function() setup) {
+    final running = _setup;
+    if (running != null) return running;
+    if (_isInitialized.isTrue && _teardown == null) return Future<void>.value();
+    final done = Completer<void>();
+    _setup = done.future;
+    unawaited(_initialize(setup: setup, done: done));
+    return done.future;
+  }
 
   /// Throws a [NotInitializedError] naming the class when `initialize` has
   /// not completed, or when `dispose` completed since.
@@ -132,43 +142,58 @@ mixin Initializable {
   /// Future<void> dispose() => disposing(() => _database.close());
   /// ```
   @protected
-  Future<void> disposing(Future<void> Function() teardown) => _teardown ??= _dispose(teardown);
+  Future<void> disposing(Future<void> Function() teardown) {
+    final running = _teardown;
+    if (running != null) return running;
+    if (_setup == null && _isInitialized.isFalse) return Future<void>.value();
+    final done = Completer<void>();
+    _teardown = done.future;
+    unawaited(_dispose(teardown: teardown, done: done));
+    return done.future;
+  }
 
-  Future<void> _initialize(Future<void> Function() setup) async {
-    // The first await always suspends, so `_setup` holds this future before
-    // anything below can clear it.
-    await _teardown;
+  // `_setup` and `_teardown` hold a future only while it runs, and nothing
+  // here awaits a future that has already ended: an ended future tells its
+  // listeners in the zone it was made in, such as the fake async zone of a
+  // widget test body, which nothing drives once the tear-down runs.
+  Future<void> _initialize({required Future<void> Function() setup, required Completer<void> done}) async {
     try {
+      final teardown = _teardown;
+      if (teardown != null) await _ended(teardown);
       await setup();
-    } on Object {
       _setup = null;
-      rethrow;
+      _isInitialized.set(true);
+      done.complete();
+    } on Object catch (error, stackTrace) {
+      _setup = null;
+      done.completeError(error, stackTrace);
     }
-    _isInitialized.set(true);
   }
 
-  Future<void> _dispose(Future<void> Function() teardown) async {
+  Future<void> _dispose({required Future<void> Function() teardown, required Completer<void> done}) async {
     try {
-      // The first await always suspends, so `_teardown` holds this future
-      // before the `finally` below clears it.
-      await _settled(_setup);
-      if (_isInitialized.isFalse) return;
-      _setup = null;
-      try {
-        await teardown();
-      } finally {
-        _isInitialized.set(false);
+      final setup = _setup;
+      if (setup != null) await _ended(setup);
+      if (_isInitialized.isTrue) {
+        try {
+          await teardown();
+        } finally {
+          _isInitialized.set(false);
+        }
       }
-    } finally {
       _teardown = null;
+      done.complete();
+    } on Object catch (error, stackTrace) {
+      _teardown = null;
+      done.completeError(error, stackTrace);
     }
   }
 
-  /// Ends when [setup] ends, whether it completed or threw: the caller of
-  /// `initialize` gets its error, `dispose` only waits for it.
-  static Future<void> _settled(Future<void>? setup) async {
+  /// Ends when [running] ends, whether it completed or threw: the caller of
+  /// `initialize` or `dispose` gets its error, the other one only waits.
+  static Future<void> _ended(Future<void> running) async {
     try {
-      await setup;
+      await running;
     } on Object {
       return;
     }
