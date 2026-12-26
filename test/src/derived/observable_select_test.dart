@@ -41,7 +41,7 @@ final class _Task with Parity {
   const _Task(this.title);
 
   @override
-  void props(ParityProps props) => props.value('title', title);
+  void props(ParityProps props) => props.value(name: 'title', value: title);
 }
 
 void main() {
