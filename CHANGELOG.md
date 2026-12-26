@@ -17,6 +17,7 @@
 ### Dependencies
 
 * Requires `fiber_parity` 3.0.0 or later, its latest version. `select` compares its parts as before.
+* Requires Dart 3.13 or later, as `fiber_parity` 3.0.0 does.
 
 ### Documentation
 

@@ -75,20 +75,15 @@ base class ComputedObservable<T> implements Observable<T> {
     (listener) => _Following<T>(observable: this, listener: listener).start(),
   );
 
-  /// An observable of what [read] gives, read again after each event of
-  /// the stream [changes] gives.
+  /// An observable of what `read` gives, read again after each event of
+  /// the stream `changes` gives.
   ///
-  /// [changes] is called for each new listener and must not throw; it
+  /// `changes` is called for each new listener and must not throw; it
   /// gives `Stream.empty()` when there is nothing to follow. [same] tells
   /// whether two reads give the same value, with `==` by default, two NaN
   /// counted as the same on every platform.
-  ComputedObservable({
-    required T Function() read,
-    required Stream<void> Function() changes,
-    ObservableEquality<T>? same,
-  }) : _read = read,
-       _changes = changes,
-       _same = same ?? isSameValue;
+  ComputedObservable({required this._read, required this._changes, ObservableEquality<T>? same})
+    : _same = same ?? isSameValue;
 
   /// The value read now, each time it is asked for.
   ///
